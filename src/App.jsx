@@ -1,10 +1,20 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import Login from './pages/Login'
+import ProfileSetup from './pages/ProfileSetup'
+import Home from './pages/Home'
+import RecordStatus from './pages/RecordStatus'
+
 function App() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white">
-      <h1 className="text-4xl font-bold text-gray-900">
-        야구 다이어리 프론트엔드 세팅 완료!
-      </h1>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/profile-setup" element={<ProfileSetup />} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/record-status" element={<RecordStatus />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
